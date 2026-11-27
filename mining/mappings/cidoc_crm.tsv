@@ -1,0 +1,4 @@
+candidate_id	preferred_label	category	proposed_standard	proposed_curie	alignment_disposition	doc_count
+CAND-0001	CIDOC CRM	HERITAGE_OBJECT	CIDOC-CRM	crm:E22_Human-Made_Object	exact_reuse	17
+CAND-0014	collagen	MATERIAL_TYPE	CIDOC-CRM	crm:E57_Material	skos_type	353
+CAND-0023	keratin	MATERIAL_TYPE	CIDOC-CRM	crm:E57_Material	skos_type	62

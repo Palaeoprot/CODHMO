@@ -1,0 +1,8 @@
+candidate_id	preferred_label	category	proposed_standard	proposed_curie	alignment_disposition	doc_count
+CAND-0008	ZooMS	IDENTIFICATION_METHOD	CODHMO	codhmo:OpenClass_D28	propose_new_term	85
+CAND-0010	amelogenin	PEPTIDE_IDENTIFICATION	CODHMO	codhmo:PeptideIdentification	exact_reuse	22
+CAND-0011	animal glue	MATERIAL_TYPE	CODHMO	codhmo:collagen-adhesive	exact_reuse	25
+CAND-0012	bone	MATERIAL_TYPE	CODHMO	codhmo:bone	exact_reuse	193
+CAND-0017	dentine	MATERIAL_TYPE	CODHMO	codhmo:dentine	exact_reuse	76
+CAND-0020	fragment identifier	FRAGMENT	CODHMO	codhmo:Fragment	exact_reuse	4
+CAND-0026	parchment	MATERIAL_TYPE	CODHMO	codhmo:parchment	exact_reuse	71

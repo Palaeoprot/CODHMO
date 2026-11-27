@@ -1,0 +1,1059 @@
+@prefix cand: <https://codicum.eu/ontology/codhmo/candidates#> .
+@prefix codhmo: <https://codicum.eu/ontology/codhmo#> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crminf: <http://www.cidoc-crm.org/extensions/crminf/> .
+@prefix crmsci: <http://www.cidoc-crm.org/extensions/crmsci/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://codicum.eu/ontology/codhmo> a owl:Ontology ;
+    dcterms:created "2026-09-17"^^xsd:date ;
+    dcterms:description "Thin domain layer linking heritage objects, material layers, samples, analyses, evidence and competing hypotheses. Reuses CIDOC CRM, CRMsci, CRMinf and PROV-O; defines only what they lack."@en ;
+    dcterms:title "CODICUM Heritage Material Ontology (CODHMO) — Core"@en ;
+    vann:preferredNamespacePrefix "codhmo" ;
+    vann:preferredNamespaceUri "https://codicum.eu/ontology/codhmo#" ;
+    rdfs:comment "Namespace is provisional. External ontologies are referenced, not owl:imported, until versions are pinned."@en ;
+    owl:versionIRI <https://codicum.eu/ontology/codhmo/0.1> ;
+    owl:versionInfo "0.2-draft" ;
+    skos:scopeNote "CODHMO properties carry no rdfs:domain/rdfs:range: under RDFS inference those silently retype misused subjects/objects. Intended subjects/objects are stated in definitions and enforced by SHACL (D10, D22)."@en .
+
+codhmo:DatabaseGeneration a owl:Class ;
+    rdfs:label "database generation"@en ;
+    rdfs:subClassOf prov:Activity ;
+    skos:definition "A computational activity that generates a search database from source sequences under a recorded configuration."@en ;
+    skos:example "seqdb-gen (Rust) run producing a sequence search database" .
+
+codhmo:DatabaseSearch a owl:Class ;
+    rdfs:label "database search"@en ;
+    rdfs:subClassOf prov:Activity ;
+    skos:definition "A computational activity that matches measured spectra against a search database."@en .
+
+codhmo:Denatured a skos:Concept ;
+    skos:definition "Tertiary/quaternary structure lost, e.g. collagen converted to gelatin/glue by heating."@en ;
+    skos:inScheme codhmo:MaterialStateScheme ;
+    skos:prefLabel "denatured"@en ;
+    skos:topConceptOf codhmo:MaterialStateScheme .
+
+codhmo:Fragment a owl:Class ;
+    rdfs:label "fragment"@en ;
+    rdfs:subClassOf codhmo:HeritageObject ;
+    skos:definition "A detached part of a former heritage object, now a component of another object. Linked to its current host with crm:P46_is_composed_of."@en ;
+    skos:example "Fragment 4, page 5, Pepys MS 2981" .
+
+codhmo:GenerationConfiguration a owl:Class ;
+    rdfs:label "generation configuration"@en ;
+    rdfs:subClassOf prov:Entity ;
+    skos:definition "The configuration used by a database generation. A configured material state (e.g. denatured collagen) is a statement about the computation, never about the sample."@en .
+
+codhmo:HistoricalInterpretation a owl:Class ;
+    rdfs:label "historical interpretation"@en ;
+    rdfs:subClassOf crminf:I2_Belief ;
+    owl:disjointWith codhmo:MaterialHypothesis ;
+    skos:definition "A belief about when, by whom or why a material came to be part of a heritage object. Independent of any material hypothesis."@en .
+
+codhmo:ManufacturingHypothesis a owl:Class ;
+    rdfs:label "manufacturing hypothesis"@en ;
+    rdfs:subClassOf codhmo:MaterialHypothesis ;
+    skos:definition "A material hypothesis about the process or formulation that produced a material."@en .
+
+codhmo:MaterialLayer a owl:Class ;
+    rdfs:label "material layer"@en ;
+    rdfs:subClassOf crmsci:S10_Material_Substantial ;
+    skos:definition "A spatially bounded body of material on or in a heritage object, such as an adhesive, coating, ink, sizing or repair. Attached to its object with crm:P46_is_composed_of; its material kind is given with crm:P45_consists_of."@en ;
+    skos:example "Adhesive layer beneath fragment 4" .
+
+codhmo:Native a skos:Concept ;
+    skos:inScheme codhmo:MaterialStateScheme ;
+    skos:prefLabel "native"@en ;
+    skos:topConceptOf codhmo:MaterialStateScheme .
+
+codhmo:PTMObservation a owl:Class ;
+    rdfs:label "PTM observation"@en ;
+    rdfs:subClassOf prov:Entity ;
+    skos:definition "An observed post-translational or diagenetic modification at a residue position. It carries no chronological interpretation."@en .
+
+codhmo:PeptideIdentification a owl:Class ;
+    rdfs:label "peptide identification"@en ;
+    rdfs:comment "Align with PSI-MS / mzIdentML before adding properties."@en ;
+    rdfs:subClassOf prov:Entity ;
+    skos:definition "A peptide-level result of a database search. It is an observation, not a taxonomic or material identification."@en .
+
+codhmo:SearchDatabase a owl:Class ;
+    rdfs:label "search database"@en ;
+    rdfs:subClassOf prov:Entity ;
+    skos:definition "A generated sequence database used for spectral search."@en .
+
+codhmo:SourceRecord a owl:Class ;
+    rdfs:label "source record"@en ;
+    rdfs:subClassOf prov:Entity ;
+    skos:definition "A pointer to one row of an external tabular data store (for example a ZoomzPeak spectrum table). Bulk data such as peak lists stays in the store; the graph holds only the locator."@en ;
+    skos:scopeNote "Rows are located by the store's natural key columns until the store provides a stable content-addressed identifier. The store schema version is recorded so a locator can be migrated when key columns change (D23)."@en .
+
+codhmo:TaxonomicHypothesis a owl:Class ;
+    rdfs:label "taxonomic hypothesis"@en ;
+    rdfs:subClassOf codhmo:MaterialHypothesis ;
+    skos:definition "A material hypothesis about the biological source of a material, at an explicitly stated taxonomic rank."@en .
+
+codhmo:alternatives-only a skos:Concept ;
+    skos:definition "The source offers a set of candidate taxa with none preferred."@en ;
+    skos:inScheme codhmo:DeterminacyScheme ;
+    skos:prefLabel "alternatives only"@en ;
+    skos:scopeNote "Distinct from codhmo:compatible-only: there the source declines to determine but names what it is compatible with, whereas here no preferred taxon exists at all. Do not synthesise one by promoting the first member."@en ;
+    skos:topConceptOf codhmo:DeterminacyScheme .
+
+codhmo:antler a crm:E57_Material,
+        skos:Concept ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "antler"@en ;
+    skos:topConceptOf codhmo:MaterialScheme .
+
+codhmo:atLine a owl:DatatypeProperty ;
+    rdfs:label "at line"@en ;
+    skos:definition "The line anchor within the cited section (e.g. \"L26\")."@en .
+
+codhmo:atSection a owl:DatatypeProperty ;
+    rdfs:label "at section"@en ;
+    skos:definition "The section of the cited document, as the section identifier of the derived text (e.g. \"04_Animal_proteins\")."@en .
+
+codhmo:atTable a owl:DatatypeProperty ;
+    rdfs:label "at table"@en ;
+    skos:definition "The supplementary table of the cited document, named as published or as filed. Identify the row itself with codhmo:hasKey."@en .
+
+codhmo:bone a crm:E57_Material,
+        skos:Concept ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "bone"@en ;
+    skos:topConceptOf codhmo:MaterialScheme .
+
+codhmo:calcite a crm:E57_Material,
+        skos:Concept ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "calcite"@en ;
+    skos:topConceptOf codhmo:MaterialScheme .
+
+codhmo:compatible-only a skos:Concept ;
+    skos:definition "The source declines to determine the taxon but names one the evidence is compatible with."@en ;
+    skos:inScheme codhmo:DeterminacyScheme ;
+    skos:prefLabel "compatible only"@en ;
+    skos:scopeNote "The absence of any attribution is modelled by the ABSENCE of a codhmo:TaxonomicHypothesis, never by a concept in this scheme: a belief whose proposition has no object would assert a claim the source refused to make."@en ;
+    skos:topConceptOf codhmo:DeterminacyScheme .
+
+codhmo:compatibleWith a owl:ObjectProperty ;
+    rdfs:label "compatible with"@en ;
+    rdfs:subPropertyOf codhmo:evidentialRelation ;
+    skos:definition "The observation is consistent with the belief but does not discriminate it from alternatives."@en .
+
+codhmo:configuredMaterialState a owl:ObjectProperty ;
+    rdfs:label "configured material state"@en ;
+    skos:definition "Relates a generation configuration to the material state it models. Distinct from codhmo:hasMaterialState."@en .
+
+codhmo:contradicts a owl:ObjectProperty ;
+    rdfs:label "contradicts"@en ;
+    rdfs:subPropertyOf codhmo:evidentialRelation ;
+    skos:definition "The observation lowers the plausibility of the belief."@en .
+
+codhmo:determined a skos:Concept ;
+    skos:definition "The source states the taxon outright, at the rank it reports."@en ;
+    skos:inScheme codhmo:DeterminacyScheme ;
+    skos:prefLabel "determined"@en ;
+    skos:topConceptOf codhmo:DeterminacyScheme .
+
+codhmo:gelatin a crm:E57_Material,
+        skos:Concept ;
+    skos:altLabel "ultrafiltered gelatin"@en ;
+    skos:broader codhmo:collagen-extract ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "gelatin"@en .
+
+codhmo:gilding-adhesive a crm:E57_Material,
+        skos:Concept ;
+    skos:broader codhmo:adhesive ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "gold-leaf adhesive"@en .
+
+codhmo:gypsum a crm:E57_Material,
+        skos:Concept ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "gypsum"@en ;
+    skos:topConceptOf codhmo:MaterialScheme .
+
+codhmo:hasBiologicalSource a owl:ObjectProperty ;
+    rdfs:label "has biological source"@en ;
+    skos:definition "Relates a material body to an NCBI Taxonomy node, given as the numeric-ID IRI http://purl.obolibrary.org/obo/NCBITaxon_<taxid>. Asserted only inside the proposition of a hypothesis, never as a direct fact about a sample."@en ;
+    skos:scopeNote "Numeric NCBI taxids are the only identifier. Genus/species names are labels, never keys: names are revised, the numeric node (and its higher-rank ancestors) is stable. State the rank the evidence supports; do not promote a family taxid to a genus or species."@en .
+
+codhmo:hasCompetingHypothesis a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "has competing hypothesis"@en ;
+    skos:definition "Relates two beliefs that offer alternative answers to the same question. Neither is deleted when one appears stronger."@en .
+
+codhmo:hasComponentMaterial a owl:ObjectProperty ;
+    rdfs:label "has component material"@en ;
+    skos:definition "Relates a material body to a constituent material body in a formulation (e.g. glue to its starch component). Composition is an interpretation, so it is asserted only inside a proposition."@en ;
+    skos:scopeNote "Formulation modelling is provisional (handover §17)."@en .
+
+codhmo:hasComponentRole a owl:ObjectProperty ;
+    rdfs:label "has component role"@en ;
+    skos:definition "Relates a constituent material body to the role it plays in a formulation, drawn from codhmo:ComponentRoleScheme. A role is an interpretation (the same protein can be binder, contaminant or evidence of use), so it is asserted only inside a proposition."@en .
+
+codhmo:hasDocumentLocator a owl:ObjectProperty ;
+    rdfs:label "has document locator"@en ;
+    skos:definition "Relates an observation, a belief or a proposition to the position in a published document that states it."@en .
+
+codhmo:hasKey a owl:ObjectProperty ;
+    rdfs:label "has key"@en ;
+    skos:definition "Relates a source record to one of the key column/value pairs that together locate its row."@en .
+
+codhmo:hasMaterialState a owl:ObjectProperty ;
+    rdfs:label "has material state"@en ;
+    skos:definition "Relates a material body to its physical or chemical state, drawn from the codhmo material-state scheme."@en .
+
+codhmo:hasPTMObservation a owl:ObjectProperty ;
+    rdfs:label "has PTM observation"@en .
+
+codhmo:hasSensitivity a owl:ObjectProperty ;
+    rdfs:label "has sensitivity"@en ;
+    skos:definition "Flags a material body, heritage object or belief as requiring special handling, display or publication care. A precautionary handling statement, not a scientific claim: it is asserted directly, and applies even when the triggering identification is only a hypothesis."@en .
+
+codhmo:hasSourceRecord a owl:ObjectProperty ;
+    rdfs:label "has source record"@en ;
+    skos:definition "Relates an observation (crmsci:S4_Single_Observation) or a peptide identification to the source record holding its underlying data."@en .
+
+codhmo:hasSourceTissue a owl:ObjectProperty ;
+    rdfs:label "has source tissue"@en ;
+    skos:definition "Relates a material body to an anatomical source, given as an external IRI (e.g. UBERON)."@en .
+
+codhmo:inStore a owl:DatatypeProperty ;
+    rdfs:label "in store"@en ;
+    skos:definition "Names the data store holding a source record, e.g. \"ZoomzPeak\"."@en .
+
+codhmo:inTable a owl:DatatypeProperty ;
+    rdfs:label "in table"@en ;
+    skos:definition "Names the table of the store holding a source record, e.g. \"ZOOMS_SPECTRA\"."@en .
+
+codhmo:indistinguishable a skos:Concept ;
+    skos:definition "The source names two or more taxa that its evidence cannot separate, e.g. the caprine call 'Capra hircus/Ovis aries'."@en ;
+    skos:inScheme codhmo:DeterminacyScheme ;
+    skos:prefLabel "indistinguishable"@en ;
+    skos:scopeNote "A positive claim about an irreducible set, not a failure to identify: it carries more weight than an undetermined attribution. The members are NOT competing hypotheses -- the source is not undecided between them, it reports that the method does not discriminate them. Where a shared parent node exists, recording that node at its own rank may express the same claim more directly."@en ;
+    skos:topConceptOf codhmo:DeterminacyScheme .
+
+codhmo:ink a crm:E57_Material,
+        skos:Concept ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "ink"@en ;
+    skos:topConceptOf codhmo:MaterialScheme .
+
+codhmo:isinglass a crm:E57_Material,
+        skos:Concept ;
+    skos:altLabel "fish glue"@en ;
+    skos:broader codhmo:collagen-adhesive ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "isinglass"@en .
+
+codhmo:ivory a crm:E57_Material,
+        skos:Concept ;
+    skos:broader codhmo:dentine ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "ivory"@en .
+
+codhmo:keyName a owl:DatatypeProperty ;
+    rdfs:label "key name"@en ;
+    skos:definition "The column name of a source-record key."@en .
+
+codhmo:keyValue a owl:DatatypeProperty ;
+    rdfs:label "key value"@en ;
+    skos:definition "The value of a source-record key column, as a string."@en .
+
+codhmo:method-automated-markers a crm:E29_Design_or_Procedure,
+        skos:Concept ;
+    skos:definition "Software matches ZooMS peptide markers (e.g. SpecieScan, PAMPA). Name the software with prov:wasAssociatedWith where known."@en ;
+    skos:inScheme codhmo:IdentificationMethodScheme ;
+    skos:prefLabel "automated marker matching"@en ;
+    skos:topConceptOf codhmo:IdentificationMethodScheme .
+
+codhmo:method-database-search a crm:E29_Design_or_Procedure,
+        skos:Concept ;
+    skos:definition "LC-MS/MS spectra searched against a sequence database; taxa follow from matched peptides."@en ;
+    skos:inScheme codhmo:IdentificationMethodScheme ;
+    skos:prefLabel "sequence database search"@en ;
+    skos:topConceptOf codhmo:IdentificationMethodScheme .
+
+codhmo:method-manual-markers a crm:E29_Design_or_Procedure,
+        skos:Concept ;
+    skos:definition "A person reads diagnostic ZooMS peptide markers from the spectrum."@en ;
+    skos:inScheme codhmo:IdentificationMethodScheme ;
+    skos:prefLabel "manual marker reading"@en ;
+    skos:topConceptOf codhmo:IdentificationMethodScheme .
+
+codhmo:nearestNcbiTaxon a owl:ObjectProperty ;
+    rdfs:label "nearest NCBI taxon"@en ;
+    skos:definition "On a biological-source proposition whose object is not an NCBI taxon (D29): the closest NCBI ancestor, as a numeric NCBITaxon IRI. Stated only when NCBI lacks the taxon itself."@en .
+
+codhmo:paper a crm:E57_Material,
+        skos:Concept ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "paper"@en ;
+    skos:topConceptOf codhmo:MaterialScheme .
+
+codhmo:parchment a crm:E57_Material,
+        skos:Concept ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "parchment"@en ;
+    skos:topConceptOf codhmo:MaterialScheme .
+
+codhmo:paste a crm:E57_Material,
+        skos:Concept ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "paste"@en ;
+    skos:scopeNote "Generic: ground mineral bound with organic medium; no heat treatment implied (Kasso et al.)."@en ;
+    skos:topConceptOf codhmo:MaterialScheme .
+
+codhmo:protein-binder a crm:E57_Material,
+        skos:Concept ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "protein binder"@en ;
+    skos:topConceptOf codhmo:MaterialScheme .
+
+codhmo:rabbit-skin-glue a crm:E57_Material,
+        skos:Concept ;
+    skos:broader codhmo:collagen-adhesive ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "rabbit-skin glue"@en .
+
+codhmo:role-additive a skos:Concept ;
+    skos:inScheme codhmo:ComponentRoleScheme ;
+    skos:prefLabel "additive"@en ;
+    skos:topConceptOf codhmo:ComponentRoleScheme .
+
+codhmo:role-binder a skos:Concept ;
+    skos:inScheme codhmo:ComponentRoleScheme ;
+    skos:prefLabel "binder"@en ;
+    skos:topConceptOf codhmo:ComponentRoleScheme .
+
+codhmo:role-bulk a skos:Concept ;
+    skos:inScheme codhmo:ComponentRoleScheme ;
+    skos:prefLabel "bulk / filler"@en ;
+    skos:topConceptOf codhmo:ComponentRoleScheme .
+
+codhmo:role-contaminant a skos:Concept ;
+    skos:definition "Material present but not part of the historical formulation (e.g. human keratin, bacterial protein, lab trypsin)."@en ;
+    skos:inScheme codhmo:ComponentRoleScheme ;
+    skos:prefLabel "contaminant"@en ;
+    skos:topConceptOf codhmo:ComponentRoleScheme .
+
+codhmo:rule-parchment-bos-is-calf a crminf:I3_Inference_Logic ;
+    rdfs:label "Bovine parchment is calfskin"@en ;
+    dcterms:source "Domain rule supplied by M. Collins, 2026-09-17."@en ;
+    skos:definition "If a PARCHMENT support has biological source Bos (NCBITaxon_9903 or a descendant), the skin came from a calf: workable parchment cannot be made from cattle skin older than about 8 weeks."@en ;
+    skos:scopeNote "Applies to parchment only. It does NOT apply to Bos leather, glue or other collagen products, where adult hide is normal. Apply via crminf:I5_Inference_Making: crminf:J3_applied this rule, crminf:J1_used_as_premise the taxonomic belief, crminf:J2_concluded_that the calfskin belief."@en .
+
+codhmo:sensitivity-human-derived a skos:Concept ;
+    skos:definition "Material that is, or is hypothesised to be, derived from human remains (skin, bone, hair, tissue). Requires ethical review before sampling, imaging, display or data publication, and respectful description."@en ;
+    skos:inScheme codhmo:SensitivityScheme ;
+    skos:prefLabel "human-derived material"@en ;
+    skos:scopeNote "Triggered only by a biological-source proposition pointing to Homo sapiens (NCBITaxon_9606). Archaic hominins (Neanderthals, Denisovans) and genus-level Homo (9605) do not trigger it. Incidental modern human contamination (keratins, handling) is recorded as a contaminant role, not a biological source, and does not trigger the flag."@en ;
+    skos:topConceptOf codhmo:SensitivityScheme .
+
+codhmo:starch-adhesive a crm:E57_Material,
+        skos:Concept ;
+    skos:altLabel "flour paste"@en ;
+    skos:broader codhmo:adhesive ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "starch adhesive"@en .
+
+codhmo:storeSchemaVersion a owl:DatatypeProperty ;
+    rdfs:label "store schema version"@en ;
+    skos:definition "The store's schema version at the time the locator was written."@en .
+
+codhmo:supports a owl:ObjectProperty ;
+    rdfs:label "supports"@en ;
+    rdfs:subPropertyOf codhmo:evidentialRelation ;
+    skos:definition "The observation raises the plausibility of the belief."@en .
+
+cand:Obs_CAND-0001 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0001 .
+
+cand:Obs_CAND-0002 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0002 .
+
+cand:Obs_CAND-0003 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0003 .
+
+cand:Obs_CAND-0004 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0004 .
+
+cand:Obs_CAND-0005 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0005 .
+
+cand:Obs_CAND-0006 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0006 .
+
+cand:Obs_CAND-0007 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0007 .
+
+cand:Obs_CAND-0008 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0008 .
+
+cand:Obs_CAND-0009 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0009 .
+
+cand:Obs_CAND-0010 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0010 .
+
+cand:Obs_CAND-0011 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0011 .
+
+cand:Obs_CAND-0012 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0012 .
+
+cand:Obs_CAND-0013 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0013 .
+
+cand:Obs_CAND-0014 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0014 .
+
+cand:Obs_CAND-0015 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0015 .
+
+cand:Obs_CAND-0016 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0016 .
+
+cand:Obs_CAND-0017 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0017 .
+
+cand:Obs_CAND-0018 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0018 .
+
+cand:Obs_CAND-0019 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0019 .
+
+cand:Obs_CAND-0020 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0020 .
+
+cand:Obs_CAND-0021 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0021 .
+
+cand:Obs_CAND-0022 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0022 .
+
+cand:Obs_CAND-0023 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0023 .
+
+cand:Obs_CAND-0024 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0024 .
+
+cand:Obs_CAND-0025 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0025 .
+
+cand:Obs_CAND-0026 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0026 .
+
+cand:Obs_CAND-0027 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0027 .
+
+cand:Obs_CAND-0028 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0028 .
+
+cand:Obs_CAND-0029 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0029 .
+
+cand:Obs_CAND-0030 a crmsci:S4_Single_Observation ;
+    codhmo:supports cand:Belief_CAND-0030 .
+
+codhmo:HeritageObject a owl:Class ;
+    rdfs:label "heritage object"@en ;
+    rdfs:subClassOf crm:E22_Human-Made_Object ;
+    skos:definition "A physical cultural-heritage object to which material analysis refers. Codicological kinds (manuscript, charter, leaf, binding) are expressed with crm:P2_has_type, not subclasses."@en ;
+    skos:example "Pepys MS 2981" .
+
+codhmo:collagen-extract a crm:E57_Material,
+        skos:Concept ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "collagen extract"@en ;
+    skos:scopeNote "A laboratory extract that is itself sampled, e.g. gelatin prepared for radiocarbon dating. The sample it came from is linked with crmsci:O3_sampled_from (D30)."@en ;
+    skos:topConceptOf codhmo:MaterialScheme .
+
+codhmo:dentine a crm:E57_Material,
+        skos:Concept ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "dentine"@en ;
+    skos:topConceptOf codhmo:MaterialScheme .
+
+cand:Belief_CAND-0001 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0001 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0002 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0002 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0003 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0003 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0004 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0004 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0005 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0005 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0006 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0006 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0007 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0007 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0008 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0008 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0009 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0009 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0010 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0010 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0011 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0011 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0012 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0012 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0013 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0013 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0014 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0014 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0015 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0015 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0016 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0016 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0017 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0017 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0018 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0018 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0019 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0019 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0020 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0020 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0021 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0021 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0022 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0022 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0023 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0023 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0024 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0024 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0025 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0025 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0026 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0026 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0027 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0027 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0028 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0028 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0029 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0029 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:Belief_CAND-0030 a codhmo:MaterialHypothesis ;
+    crminf:J4_that cand:Prop_CAND-0030 ;
+    crminf:J5_holds_to_be codhmo:tentative .
+
+cand:CAND-0001 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "CIDOC CRM"@en .
+
+cand:CAND-0002 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "LC-MS/MS"@en ;
+    codhmo:hasDocumentLocator cand:DocLoc_0001,
+        cand:DocLoc_0002 .
+
+cand:CAND-0003 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "MALDI spot position"@en .
+
+cand:CAND-0004 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "MALDI-ToF"@en ;
+    codhmo:hasDocumentLocator cand:DocLoc_0003 .
+
+cand:CAND-0005 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "PSI-MS"@en .
+
+cand:CAND-0006 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "Parchment Quality Index"@en .
+
+cand:CAND-0007 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "SDRF-Proteomics"@en .
+
+cand:CAND-0008 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "ZooMS"@en .
+
+cand:CAND-0009 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "ZoomzPeak"@en .
+
+cand:CAND-0010 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "amelogenin"@en ;
+    codhmo:hasDocumentLocator cand:DocLoc_0004 .
+
+cand:CAND-0011 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "animal glue"@en .
+
+cand:CAND-0012 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "bone"@en ;
+    codhmo:hasDocumentLocator cand:DocLoc_0005 .
+
+cand:CAND-0013 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "centroid spectrum"@en ;
+    codhmo:hasDocumentLocator cand:DocLoc_0006,
+        cand:DocLoc_0007 .
+
+cand:CAND-0014 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "collagen"@en ;
+    codhmo:hasDocumentLocator cand:DocLoc_0008,
+        cand:DocLoc_0009 .
+
+cand:CAND-0015 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "collagen crosslink"@en .
+
+cand:CAND-0016 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "deamidation"@en ;
+    codhmo:hasDocumentLocator cand:DocLoc_0010,
+        cand:DocLoc_0011,
+        cand:DocLoc_0012 .
+
+cand:CAND-0017 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "dentine"@en ;
+    codhmo:hasDocumentLocator cand:DocLoc_0013 .
+
+cand:CAND-0018 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "enamel"@en ;
+    codhmo:hasDocumentLocator cand:DocLoc_0014,
+        cand:DocLoc_0015 .
+
+cand:CAND-0019 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "false discovery rate"@en ;
+    codhmo:hasDocumentLocator cand:DocLoc_0016,
+        cand:DocLoc_0017 .
+
+cand:CAND-0020 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "fragment identifier"@en .
+
+cand:CAND-0021 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "glycation"@en .
+
+cand:CAND-0022 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "hydroxyproline"@en ;
+    codhmo:hasDocumentLocator cand:DocLoc_0018 .
+
+cand:CAND-0023 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "keratin"@en .
+
+cand:CAND-0024 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "mzML"@en .
+
+cand:CAND-0025 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "mzPeak"@en .
+
+cand:CAND-0026 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "parchment"@en .
+
+cand:CAND-0027 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "peptide-spectrum match"@en ;
+    codhmo:hasDocumentLocator cand:DocLoc_0019 .
+
+cand:CAND-0028 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "profile spectrum"@en .
+
+cand:CAND-0029 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "retention time"@en ;
+    codhmo:hasDocumentLocator cand:DocLoc_0020 .
+
+cand:CAND-0030 a skos:Concept ;
+    skos:inScheme cand:CandidateScheme ;
+    skos:prefLabel "thermal age"@en .
+
+cand:DocLoc_0001 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0079> ;
+    codhmo:atLine "L30" ;
+    codhmo:atSection "2. The +1 hydroxylation of pep16" .
+
+cand:DocLoc_0002 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0192> ;
+    codhmo:atLine "L3" ;
+    codhmo:atSection "root" .
+
+cand:DocLoc_0003 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0054> ;
+    codhmo:atLine "L69" ;
+    codhmo:atSection "Never force a mapping" .
+
+cand:DocLoc_0004 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0192> ;
+    codhmo:atLine "L3" ;
+    codhmo:atSection "root" .
+
+cand:DocLoc_0005 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0192> ;
+    codhmo:atLine "L6" ;
+    codhmo:atSection "root" .
+
+cand:DocLoc_0006 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0165> ;
+    codhmo:atLine "L40" ;
+    codhmo:atSection "root" .
+
+cand:DocLoc_0007 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0192> ;
+    codhmo:atLine "L5" ;
+    codhmo:atSection "root" .
+
+cand:DocLoc_0008 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0192> ;
+    codhmo:atLine "L32" ;
+    codhmo:atSection "root" .
+
+cand:DocLoc_0009 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0315> ;
+    codhmo:atLine "L73" ;
+    codhmo:atSection "C: Project description" .
+
+cand:DocLoc_0010 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0192> ;
+    codhmo:atLine "L5" ;
+    codhmo:atSection "root" .
+
+cand:DocLoc_0011 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0192> ;
+    codhmo:atLine "L6" ;
+    codhmo:atSection "root" .
+
+cand:DocLoc_0012 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0413> ;
+    codhmo:atLine "L30" ;
+    codhmo:atSection "B. Recomputed results" .
+
+cand:DocLoc_0013 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0192> ;
+    codhmo:atLine "L6" ;
+    codhmo:atSection "root" .
+
+cand:DocLoc_0014 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0192> ;
+    codhmo:atLine "L3" ;
+    codhmo:atSection "root" .
+
+cand:DocLoc_0015 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0315> ;
+    codhmo:atLine "L73" ;
+    codhmo:atSection "C: Project description" .
+
+cand:DocLoc_0016 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0192> ;
+    codhmo:atLine "L5" ;
+    codhmo:atSection "root" .
+
+cand:DocLoc_0017 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0192> ;
+    codhmo:atLine "L6" ;
+    codhmo:atSection "root" .
+
+cand:DocLoc_0018 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0192> ;
+    codhmo:atLine "L32" ;
+    codhmo:atSection "root" .
+
+cand:DocLoc_0019 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0192> ;
+    codhmo:atLine "L6" ;
+    codhmo:atSection "root" .
+
+cand:DocLoc_0020 a codhmo:DocumentLocator ;
+    dcterms:source <https://codicum.eu/ontology/codhmo/corpus/DOC-0192> ;
+    codhmo:atLine "L6" ;
+    codhmo:atSection "root" .
+
+cand:Prop_CAND-0001 a crminf:I4_Proposition_Set ;
+    rdf:object "crm:E22_Human-Made_Object" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0001 .
+
+cand:Prop_CAND-0002 a crminf:I4_Proposition_Set ;
+    rdf:object "MS:1000294" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0002 .
+
+cand:Prop_CAND-0003 a crminf:I4_Proposition_Set ;
+    rdf:object "UNMAPPED" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0003 .
+
+cand:Prop_CAND-0004 a crminf:I4_Proposition_Set ;
+    rdf:object "MS:1000075" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0004 .
+
+cand:Prop_CAND-0005 a crminf:I4_Proposition_Set ;
+    rdf:object "MS:1000000" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0005 .
+
+cand:Prop_CAND-0006 a crminf:I4_Proposition_Set ;
+    rdf:object "UNMAPPED" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0006 .
+
+cand:Prop_CAND-0007 a crminf:I4_Proposition_Set ;
+    rdf:object "UNMAPPED" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0007 .
+
+cand:Prop_CAND-0008 a crminf:I4_Proposition_Set ;
+    rdf:object "codhmo:OpenClass_D28" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0008 .
+
+cand:Prop_CAND-0009 a crminf:I4_Proposition_Set ;
+    rdf:object "UNMAPPED" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0009 .
+
+cand:Prop_CAND-0010 a crminf:I4_Proposition_Set ;
+    rdf:object "codhmo:PeptideIdentification" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0010 .
+
+cand:Prop_CAND-0011 a crminf:I4_Proposition_Set ;
+    rdf:object "codhmo:collagen-adhesive" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0011 .
+
+cand:Prop_CAND-0012 a crminf:I4_Proposition_Set ;
+    rdf:object "codhmo:bone" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0012 .
+
+cand:Prop_CAND-0013 a crminf:I4_Proposition_Set ;
+    rdf:object "MS:1000127" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0013 .
+
+cand:Prop_CAND-0014 a crminf:I4_Proposition_Set ;
+    rdf:object "crm:E57_Material" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0014 .
+
+cand:Prop_CAND-0015 a crminf:I4_Proposition_Set ;
+    rdf:object "UNMAPPED" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0015 .
+
+cand:Prop_CAND-0016 a crminf:I4_Proposition_Set ;
+    rdf:object "UNIMOD:7" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0016 .
+
+cand:Prop_CAND-0017 a crminf:I4_Proposition_Set ;
+    rdf:object "codhmo:dentine" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0017 .
+
+cand:Prop_CAND-0018 a crminf:I4_Proposition_Set ;
+    rdf:object "UBERON:0001090" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0018 .
+
+cand:Prop_CAND-0019 a crminf:I4_Proposition_Set ;
+    rdf:object "MS:1002350" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0019 .
+
+cand:Prop_CAND-0020 a crminf:I4_Proposition_Set ;
+    rdf:object "codhmo:Fragment" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0020 .
+
+cand:Prop_CAND-0021 a crminf:I4_Proposition_Set ;
+    rdf:object "UNIMOD:285" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0021 .
+
+cand:Prop_CAND-0022 a crminf:I4_Proposition_Set ;
+    rdf:object "UNIMOD:35" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0022 .
+
+cand:Prop_CAND-0023 a crminf:I4_Proposition_Set ;
+    rdf:object "crm:E57_Material" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0023 .
+
+cand:Prop_CAND-0024 a crminf:I4_Proposition_Set ;
+    rdf:object "MS:1000584" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0024 .
+
+cand:Prop_CAND-0025 a crminf:I4_Proposition_Set ;
+    rdf:object "UNMAPPED" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0025 .
+
+cand:Prop_CAND-0026 a crminf:I4_Proposition_Set ;
+    rdf:object "codhmo:parchment" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0026 .
+
+cand:Prop_CAND-0027 a crminf:I4_Proposition_Set ;
+    rdf:object "MS:1002345" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0027 .
+
+cand:Prop_CAND-0028 a crminf:I4_Proposition_Set ;
+    rdf:object "MS:1000128" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0028 .
+
+cand:Prop_CAND-0029 a crminf:I4_Proposition_Set ;
+    rdf:object "MS:1000894" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0029 .
+
+cand:Prop_CAND-0030 a crminf:I4_Proposition_Set ;
+    rdf:object "UNMAPPED" ;
+    rdf:predicate skos:closeMatch ;
+    rdf:subject cand:CAND-0030 .
+
+codhmo:SensitivityScheme a skos:ConceptScheme ;
+    skos:prefLabel "CODHMO sensitivity flags"@en .
+
+codhmo:collagen-adhesive a crm:E57_Material,
+        skos:Concept ;
+    skos:altLabel "animal glue"@en ;
+    skos:broader codhmo:adhesive ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "collagen adhesive"@en .
+
+codhmo:adhesive a crm:E57_Material,
+        skos:Concept ;
+    skos:inScheme codhmo:MaterialScheme ;
+    skos:prefLabel "adhesive"@en ;
+    skos:topConceptOf codhmo:MaterialScheme .
+
+codhmo:evidentialRelation a owl:ObjectProperty ;
+    rdfs:label "evidential relation"@en ;
+    skos:definition "Abstract parent of defeasible, non-entailing relations from an observation to a belief. None of its subproperties implies logical proof."@en ;
+    skos:scopeNote "Object must be a crminf:I2_Belief. Enforced by SHACL, not rdfs:range, so a mistyped target is reported rather than silently inferred to be a belief."@en .
+
+codhmo:MaterialStateScheme a skos:ConceptScheme ;
+    skos:prefLabel "CODHMO material states"@en .
+
+codhmo:IdentificationMethodScheme a skos:ConceptScheme ;
+    skos:prefLabel "CODHMO identification method"@en .
+
+codhmo:ComponentRoleScheme a skos:ConceptScheme ;
+    skos:prefLabel "CODHMO formulation component roles"@en .
+
+codhmo:DeterminacyScheme a skos:ConceptScheme ;
+    skos:definition "How firmly the source holds a taxonomic attribution, in the source's own terms."@en ;
+    skos:prefLabel "CODHMO taxonomic determinacy"@en ;
+    skos:scopeNote "Carried on the belief node with crminf:J5_holds_to_be. CRMinf's own examples give J5 a truth-like I6_Belief_Value; CODHMO extends it to a domain scheme so that a published source's hedging survives verbatim instead of being flattened to true/false/unknown. Declared here so the extension is explicit rather than discovered."@en,
+        "Determinacy is a property of the attribution, NOT of any one observation. Do not derive it from codhmo:supports / codhmo:compatibleWith: a belief backed by two observations, one discriminating and one not, carries two edges of different strength but a single determinacy."@en .
+
+codhmo:DocumentLocator a owl:Class ;
+    rdfs:label "document locator"@en ;
+    skos:definition "A citable position in a published document: the DOI, plus either a prose anchor (section and line) or a table reference with the key columns identifying one row."@en ;
+    skos:scopeNote "A bare DOI is not a locator. Cite the position that carries the claim, so a reader can check it without re-reading the paper."@en,
+        "Distinct from codhmo:SourceRecord, which locates a row in a MEASUREMENT store (ZoomzPeak) and is bound to that store's enumerated tables and schema version. A DocumentLocator cites published scholarship instead, so the two must not be conflated: widening SourceRecord to admit a paper's supplement would mix a bibliographic citation with instrument data."@en .
+
+codhmo:tentative a skos:Concept ;
+    skos:definition "The source names the taxon but marks it as doubtful (e.g. 'Calf?')."@en ;
+    skos:inScheme codhmo:DeterminacyScheme ;
+    skos:prefLabel "tentative"@en ;
+    skos:scopeNote "D27. A tentative belief is never a premise for a domain rule such as D19 (bovine parchment = calf), which requires codhmo:determined."@en ;
+    skos:topConceptOf codhmo:DeterminacyScheme .
+
+cand:CandidateScheme a skos:ConceptScheme ;
+    skos:prefLabel "CODHMO Mining Candidate Concepts"@en .
+
+codhmo:MaterialScheme a skos:ConceptScheme ;
+    skos:prefLabel "CODHMO heritage materials"@en ;
+    skos:scopeNote "Each concept is also typed crm:E57_Material. Link to Getty AAT with skos:exactMatch/closeMatch."@en .
+
+codhmo:MaterialHypothesis a owl:Class ;
+    rdfs:label "material hypothesis"@en ;
+    rdfs:subClassOf crminf:I2_Belief ;
+    skos:definition "A belief about the identity or composition of a material. Its proposition is given with crminf:J4_that; its confidence with crminf:J5_holds_to_be."@en .
+

@@ -1,0 +1,8 @@
+candidate_id	preferred_label	category	proposed_standard	proposed_curie	alignment_disposition	doc_count
+CAND-0006	Parchment Quality Index	QUALITY_METRIC	NEW	UNMAPPED	propose_new_term	22
+CAND-0015	collagen crosslink	PTM_OR_DAMAGE	NEW	UNMAPPED	propose_new_term	58
+CAND-0016	deamidation	PTM_OR_DAMAGE	UNIMOD	UNIMOD:7	exact_reuse	133
+CAND-0018	enamel	ANATOMICAL_TISSUE	UBERON	UBERON:0001090	exact_reuse	86
+CAND-0021	glycation	PTM_OR_DAMAGE	UNIMOD	UNIMOD:285	exact_reuse	170
+CAND-0022	hydroxyproline	PTM_OR_DAMAGE	UNIMOD	UNIMOD:35	exact_reuse	99
+CAND-0030	thermal age	QUALITY_METRIC	NEW	UNMAPPED	propose_new_term	81

@@ -1,0 +1,3 @@
+candidate_id	preferred_label	category	proposed_standard	proposed_curie	alignment_disposition	doc_count
+CAND-0003	MALDI spot position	ZOOMZPEAK_TABLE_OR_FIELD	ZoomzPeak	UNMAPPED	propose_new_term	6
+CAND-0009	ZoomzPeak	ZOOMZPEAK_TABLE_OR_FIELD	ZoomzPeak	UNMAPPED	propose_new_term	38

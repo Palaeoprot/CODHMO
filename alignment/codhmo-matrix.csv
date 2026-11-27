@@ -59,3 +59,7 @@ usesMethod,property,core,interpretation → method,reuse,crm:P33_used_specific_t
 SourceRecord,class,provenance,"Locator for one row of an external data store",new+align,prov:Entity,rdfs:subClassOf prov:Entity,,,"must inStore + inTable (closed list) + storeSchemaVersion + table's required keys, each once",ZoomzPeak ZOOMS_SPECTRA row,draft,"Keys switch to spectrum_id when ZoomzPeak provides it (D23)"
 hasSourceRecord,property,provenance,observation → source record,new,,,,,"subject must be crmsci:S4 or PeptideIdentification; object must be SourceRecord",,draft,
 hasKey,property,provenance,source record → key column/value pair,new,,,,,"key must have exactly one keyName and keyValue",dataset_id=…,draft,
+ZooMSMarkerSet,class,proteomics,"Diagnostic set of ZooMS m/z markers",new+align,prov:Entity,rdfs:subClassOf prov:Entity,,,,Bovine COL1A1/COL1A2 marker set,draft,"Resolves D28 open item (WP7 2026-11-27)"
+CrosslinkObservation,class,proteomics,"Observed peptide crosslink",new,codhmo:PTMObservation,rdfs:subClassOf codhmo:PTMObservation,,,,pyridinoline crosslink,draft,"WP7 2026-11-27"
+parchment-quality-index,concept,proteomics,"Composite parchment preservation metric",new,skos:Concept,DerivedQualityMetricScheme,,,,PQI,draft,"Values in ZoomzPeak per D33 (WP7 2026-11-27)"
+thermal-age,concept,proteomics,"Temperature-adjusted burial age metric",new,skos:Concept,DerivedQualityMetricScheme,,,,thermal age,draft,"Values in ZoomzPeak/study tables per D33 (WP7 2026-11-27)"

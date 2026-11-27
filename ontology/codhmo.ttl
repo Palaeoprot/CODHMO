@@ -430,3 +430,32 @@ codhmo:atLine a owl:DatatypeProperty ;
 codhmo:atTable a owl:DatatypeProperty ;
     rdfs:label "at table"@en ;
     skos:definition "The supplementary table of the cited document, named as published or as filed. Identify the row itself with codhmo:hasKey."@en .
+
+#################################################################
+# WP7 Promotions (2026-11-27): D28 marker set, crosslinks, D33 derived metrics
+#################################################################
+
+codhmo:ZooMSMarkerSet a owl:Class ;
+    rdfs:label "ZooMS marker set"@en ;
+    skos:definition "A diagnostic set of peptide mass-to-charge markers observed in a MALDI-ToF ZooMS spectrum and used to support a taxonomic hypothesis (D28)."@en ;
+    rdfs:subClassOf prov:Entity .
+
+codhmo:CrosslinkObservation a owl:Class ;
+    rdfs:label "collagen crosslink observation"@en ;
+    skos:definition "An observed enzymatic or diagenetic crosslink between peptide chains, distinct from single-residue UNIMOD modifications."@en ;
+    rdfs:subClassOf codhmo:PTMObservation .
+
+codhmo:DerivedQualityMetricScheme a skos:ConceptScheme ;
+    skos:prefLabel "CODHMO derived quality and preservation metrics"@en ;
+    skos:scopeNote "Classifies derived numerical quantities stored in ZoomzPeak (D33) and referenced by crmsci:S4_Single_Observation."@en .
+
+codhmo:parchment-quality-index a skos:Concept ;
+    skos:inScheme codhmo:DerivedQualityMetricScheme ; skos:topConceptOf codhmo:DerivedQualityMetricScheme ;
+    skos:prefLabel "Parchment Quality Index"@en ;
+    skos:altLabel "PQI"@en ;
+    skos:definition "A composite spectral preservation metric for parchment collagen; numeric values live in ZoomzPeak (D33)."@en .
+
+codhmo:thermal-age a skos:Concept ;
+    skos:inScheme codhmo:DerivedQualityMetricScheme ; skos:topConceptOf codhmo:DerivedQualityMetricScheme ;
+    skos:prefLabel "thermal age"@en ;
+    skos:definition "Temperature-adjusted effective burial age metric for collagen degradation modelling; numeric values live in ZoomzPeak or study tables (D33)."@en .

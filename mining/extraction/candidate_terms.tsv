@@ -1,0 +1,31 @@
+candidate_id	preferred_label	category	doc_count	group_count	variant_count	definition_count	proposed_standard	proposed_curie	alignment_disposition	review_status
+CAND-0001	CIDOC CRM	HERITAGE_OBJECT	17	4	6	0	CIDOC-CRM	crm:E22_Human-Made_Object	exact_reuse	pending
+CAND-0002	LC-MS/MS	OBSERVATION_EVENT	71	5	3	2	HUPO-PSI	MS:1000294	exact_reuse	pending
+CAND-0003	MALDI spot position	ZOOMZPEAK_TABLE_OR_FIELD	6	2	1	0	ZoomzPeak	UNMAPPED	propose_new_term	pending
+CAND-0004	MALDI-ToF	MS_INSTRUMENT_MODEL	38	4	4	1	HUPO-PSI	MS:1000075	exact_reuse	pending
+CAND-0005	PSI-MS	MS_ACQUISITION_PARAM	18	4	4	0	HUPO-PSI	MS:1000000	exact_reuse	pending
+CAND-0006	Parchment Quality Index	QUALITY_METRIC	22	3	2	0	NEW	UNMAPPED	propose_new_term	pending
+CAND-0007	SDRF-Proteomics	OBSERVATION_EVENT	12	3	3	0	HUPO-PSI	UNMAPPED	propose_new_term	pending
+CAND-0008	ZooMS	IDENTIFICATION_METHOD	85	5	4	0	CODHMO	codhmo:OpenClass_D28	propose_new_term	pending
+CAND-0009	ZoomzPeak	ZOOMZPEAK_TABLE_OR_FIELD	38	5	4	0	ZoomzPeak	UNMAPPED	propose_new_term	pending
+CAND-0010	amelogenin	PEPTIDE_IDENTIFICATION	22	2	4	1	CODHMO	codhmo:PeptideIdentification	exact_reuse	pending
+CAND-0011	animal glue	MATERIAL_TYPE	25	4	6	0	CODHMO	codhmo:collagen-adhesive	exact_reuse	pending
+CAND-0012	bone	MATERIAL_TYPE	193	5	7	1	CODHMO	codhmo:bone	exact_reuse	pending
+CAND-0013	centroid spectrum	MS_ACQUISITION_PARAM	32	5	6	2	HUPO-PSI	MS:1000127	exact_reuse	pending
+CAND-0014	collagen	MATERIAL_TYPE	353	5	8	2	CIDOC-CRM	crm:E57_Material	skos_type	pending
+CAND-0015	collagen crosslink	PTM_OR_DAMAGE	58	3	12	0	NEW	UNMAPPED	propose_new_term	pending
+CAND-0016	deamidation	PTM_OR_DAMAGE	133	5	5	3	UNIMOD	UNIMOD:7	exact_reuse	pending
+CAND-0017	dentine	MATERIAL_TYPE	76	4	6	1	CODHMO	codhmo:dentine	exact_reuse	pending
+CAND-0018	enamel	ANATOMICAL_TISSUE	86	2	3	2	UBERON	UBERON:0001090	exact_reuse	pending
+CAND-0019	false discovery rate	QUALITY_METRIC	46	4	4	2	HUPO-PSI	MS:1002350	exact_reuse	pending
+CAND-0020	fragment identifier	FRAGMENT	4	1	2	0	CODHMO	codhmo:Fragment	exact_reuse	pending
+CAND-0021	glycation	PTM_OR_DAMAGE	170	5	10	0	UNIMOD	UNIMOD:285	exact_reuse	pending
+CAND-0022	hydroxyproline	PTM_OR_DAMAGE	99	3	6	1	UNIMOD	UNIMOD:35	exact_reuse	pending
+CAND-0023	keratin	MATERIAL_TYPE	62	3	10	0	CIDOC-CRM	crm:E57_Material	skos_type	pending
+CAND-0024	mzML	ZOOMZPEAK_TABLE_OR_FIELD	39	5	2	0	HUPO-PSI	MS:1000584	exact_reuse	pending
+CAND-0025	mzPeak	ZOOMZPEAK_TABLE_OR_FIELD	12	5	2	0	HUPO-PSI	UNMAPPED	propose_new_term	pending
+CAND-0026	parchment	MATERIAL_TYPE	71	5	5	0	CODHMO	codhmo:parchment	exact_reuse	pending
+CAND-0027	peptide-spectrum match	PEPTIDE_IDENTIFICATION	126	5	4	1	HUPO-PSI	MS:1002345	exact_reuse	pending
+CAND-0028	profile spectrum	MS_ACQUISITION_PARAM	13	4	3	0	HUPO-PSI	MS:1000128	exact_reuse	pending
+CAND-0029	retention time	MS_ACQUISITION_PARAM	26	3	3	1	HUPO-PSI	MS:1000894	exact_reuse	pending
+CAND-0030	thermal age	QUALITY_METRIC	81	2	5	0	NEW	UNMAPPED	propose_new_term	pending
