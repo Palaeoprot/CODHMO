@@ -7,6 +7,8 @@
 @prefix crm:    <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crmsci: <http://www.cidoc-crm.org/extensions/crmsci/> .
 @prefix crminf: <http://www.cidoc-crm.org/extensions/crminf/> .
+@prefix crmgeo: <http://www.cidoc-crm.org/extensions/crmgeo/> .
+@prefix geo:    <http://www.opengis.net/ont/geosparql#> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -459,3 +461,19 @@ codhmo:thermal-age a skos:Concept ;
     skos:inScheme codhmo:DerivedQualityMetricScheme ; skos:topConceptOf codhmo:DerivedQualityMetricScheme ;
     skos:prefLabel "thermal age"@en ;
     skos:definition "Temperature-adjusted effective burial age metric for collagen degradation modelling; numeric values live in ZoomzPeak or study tables (D33)."@en .
+
+#################################################################
+# Spatiotemporal Data & CRMgeo Alignment (D35)
+#################################################################
+
+# CODHMO aligns with CRMgeo (CIDOC CRM Spatiotemporal Extension) and OGC GeoSPARQL
+# for macro-spatial provenance (archaeological sites, findspots) and micro-spatial sampling regions.
+# Core reused classes:
+#   crmgeo:SP2_Phenomenal_Place (physical place in space)
+#   crmgeo:SP6_Declarative_Place (declared geometry approximating a phenomenal place)
+#   crmgeo:SP5_Phenomenal_Spatiotemporal_Volume (4D spacetime continuum of burial/diagenesis)
+# Core reused properties:
+#   crmgeo:Q11_approximates (SP6 -> SP2)
+#   crmgeo:Q16_has_spatial_coordinate_reference_system
+#   geo:asWKT (expressed with geo:wktLiteral)
+

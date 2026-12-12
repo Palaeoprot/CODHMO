@@ -1,0 +1,117 @@
+# CODHMO v0.2-draft reference instance — Ilsenhöhle at Ranis hominin bone (PXD043272)
+# Demonstrates Decision D35: Spatiotemporal integration via CRMgeo, GeoSPARQL, and CIDOC CRM 7.1.3.
+
+@prefix codhmo:  <https://codicum.eu/ontology/codhmo#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmsci:  <http://www.cidoc-crm.org/extensions/crmsci/> .
+@prefix crminf:  <http://www.cidoc-crm.org/extensions/crminf/> .
+@prefix crmgeo:  <http://www.cidoc-crm.org/extensions/crmgeo/> .
+@prefix geo:     <http://www.opengis.net/ont/geosparql#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ncbi:    <http://purl.obolibrary.org/obo/NCBITaxon_> .
+@prefix ranis:   <https://palaeoprot.org/data/ranis/> .
+
+#################################################################
+# 1. Heritage Object & Physical Material
+#################################################################
+
+ranis:specimen-Ranis-01 a codhmo:HeritageObject ;
+    rdfs:label "Homo sapiens skeletal bone fragment Ranis-01 (Layer 8)"@en ;
+    crm:P1_is_identified_by ranis:specimen-Ranis-01-id ;
+    crm:P45_consists_of codhmo:bone ;
+    crmsci:O19i_was_object_entering_carrier ranis:diagenetic-burial-event .
+
+ranis:specimen-Ranis-01-id a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "Ranis_01_LRJ_Layer8" .
+
+#################################################################
+# 2. Spatiotemporal Provenance (CRMgeo & GeoSPARQL)
+#################################################################
+
+# Phenomenal physical place (the real cave site in Thuringia)
+ranis:site-ilsenhoehle a crmgeo:SP2_Phenomenal_Place ;
+    rdfs:label "Ilsenhöhle at Ranis (Archaeological Cave Site)"@en ;
+    crm:P1_is_identified_by ranis:site-name-id ;
+    crm:P89_falls_within ranis:thuringia ;
+    crmgeo:Q11i_is_approximated_by ranis:ilsenhoehle-coordinates .
+
+ranis:site-name-id a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "Ilsenhöhle Ranis" .
+
+ranis:thuringia a crm:E53_Place ;
+    rdfs:label "Thuringia, Germany"@en .
+
+# Declarative spatial point in GeoSPARQL WKT (OGC CRS84 / WGS84)
+ranis:ilsenhoehle-coordinates a crmgeo:SP6_Declarative_Place ;
+    rdfs:label "WGS84 Coordinates for Ilsenhöhle at Ranis"@en ;
+    crmgeo:Q16_has_spatial_coordinate_reference_system <http://www.opengis.net/def/crs/OGC/1.3/CRS84> ;
+    crmgeo:Q11_approximates ranis:site-ilsenhoehle ;
+    geo:asWKT "POINT (11.5652 50.6626)"^^geo:wktLiteral .
+
+# 4D Spatiotemporal continuum: burial history and thermal age integration
+ranis:diagenetic-burial-event a crmgeo:SP5_Phenomenal_Spatiotemporal_Volume, crm:E4_Period ;
+    rdfs:label "Burial and collagen diagenesis of Ranis hominin remains"@en ;
+    crm:P7_took_place_at ranis:site-ilsenhoehle ;
+    crm:P4_has_time-span ranis:burial-timespan ;
+    crm:P160_has_temporal_projection ranis:burial-timespan ;
+    crm:P161_has_spatial_projection ranis:site-ilsenhoehle .
+
+ranis:burial-timespan a crm:E52_Time-Span ;
+    rdfs:label "47,500 – 43,000 cal BP (LRJ Technocomplex)"@en ;
+    crm:P82b_end_of_the_end "2024-01-01T00:00:00Z"^^xsd:dateTime ;
+    crm:P3_has_note "47,500 – 43,000 cal BP (LRJ Technocomplex); direct ultrafiltered AMS 14C on bone collagen; MIS 3 cold stadial"@en .
+
+#################################################################
+# 3. Scientific Sampling & PRIDE Proteomics Source Record
+#################################################################
+
+ranis:sampling-Ranis-01 a crmsci:S2_Sample_Taking ;
+    rdfs:label "Removal of bone sample from Ranis-01 for proteomics"@en ;
+    crmsci:O3_sampled_from ranis:specimen-Ranis-01 ;
+    crmsci:O4_sampled_at ranis:site-ilsenhoehle ;
+    crmsci:O5_removed ranis:sample-Ranis-01-powder ;
+    crm:P14_carried_out_by ranis:research-consortium ;
+    crm:P4_has_time-span ranis:sampling-timespan .
+
+ranis:sampling-timespan a crm:E52_Time-Span ;
+    crm:P82b_end_of_the_end "2024-01-31T23:59:59Z"^^xsd:dateTime .
+
+ranis:research-consortium a crm:E74_Group ;
+    rdfs:label "Ranis Excavation & Palaeoproteomics Research Consortium"@en ;
+    dcterms:source <https://doi.org/10.1038/s41586-023-06923-7> .
+
+ranis:sample-Ranis-01-powder a crmsci:S13_Sample ;
+    rdfs:label "Ranis-01 bone powder sample"@en ;
+    crm:P1_is_identified_by ranis:sample-id ;
+    crmsci:O5i_was_removed_by ranis:sampling-Ranis-01 .
+
+ranis:sample-id a crm:E42_Identifier ;
+    crm:P190_has_symbolic_content "Ranis-01-S" .
+
+ranis:observation-shotgun-01 a crmsci:S4_Single_Observation ;
+    rdfs:label "LC-MS/MS shotgun proteomic observation for Ranis-01"@en ;
+    crmsci:O8_observed ranis:sample-Ranis-01-powder ;
+    codhmo:hasSourceRecord ranis:record-PXD043272 .
+
+ranis:record-PXD043272 a codhmo:SourceRecord ;
+    rdfs:label "PRIDE PXD043272 MS2 shotgun dataset record"@en ;
+    codhmo:inStore "PRIDE" ;
+    codhmo:inTable "MS2_SPECTRA" ;
+    codhmo:storeSchemaVersion "v1" ;
+    dcterms:source <https://doi.org/10.1038/s41586-023-06923-7> ;
+    codhmo:hasKey [
+        codhmo:keyName "dataset_id" ;
+        codhmo:keyValue "PXD043272"
+    ] ;
+    codhmo:hasKey [
+        codhmo:keyName "raw_filename" ;
+        codhmo:keyValue "Ranis_Plate103_Ra_2004_01"
+    ] ;
+    codhmo:hasKey [
+        codhmo:keyName "scan_number" ;
+        codhmo:keyValue "10452"
+    ] .

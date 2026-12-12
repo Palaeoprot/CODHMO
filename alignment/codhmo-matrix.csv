@@ -63,3 +63,8 @@ ZooMSMarkerSet,class,proteomics,"Diagnostic set of ZooMS m/z markers",new+align,
 CrosslinkObservation,class,proteomics,"Observed peptide crosslink",new,codhmo:PTMObservation,rdfs:subClassOf codhmo:PTMObservation,,,,pyridinoline crosslink,draft,"WP7 2026-11-27"
 parchment-quality-index,concept,proteomics,"Composite parchment preservation metric",new,skos:Concept,DerivedQualityMetricScheme,,,,PQI,draft,"Values in ZoomzPeak per D33 (WP7 2026-11-27)"
 thermal-age,concept,proteomics,"Temperature-adjusted burial age metric",new,skos:Concept,DerivedQualityMetricScheme,,,,thermal age,draft,"Values in ZoomzPeak/study tables per D33 (WP7 2026-11-27)"
+PhenomenalPlace,class,spatial,"Physical place in real space occupied by an entity or event",reuse,crmgeo:SP2_Phenomenal_Place,rdfs:subClassOf crm:E53_Place,,,,"Ilsenhöhle at Ranis cave",accepted,"DECIDED 2026-10-25: D35"
+DeclarativePlace,class,spatial,"Place defined by coordinate geometry approximating a phenomenal place",reuse,crmgeo:SP6_Declarative_Place,rdfs:subClassOf crm:E53_Place,,,,"WGS84 point (11.5652, 50.6626)",accepted,"DECIDED 2026-10-25: D35"
+SpatiotemporalVolume,class,spatial,"4D space-time continuum of burial and collagen diagenesis",reuse,crmgeo:SP5_Phenomenal_Spatiotemporal_Volume,rdfs:subClassOf crm:E92_Spatiotemporal_Volume,,,,"45 ka diagenetic burial volume",accepted,"DECIDED 2026-10-25: D35"
+approximates,property,spatial,"Declarative geometry approximates a phenomenal place",reuse,crmgeo:Q11_approximates,,crmgeo:SP6,crmgeo:SP2,,"SP6 -> SP2",accepted,"DECIDED 2026-10-25: D35"
+hasSpatialCRS,property,spatial,"Coordinate reference system of declared geometry",reuse,crmgeo:Q16_has_spatial_coordinate_reference_system,,crmgeo:SP6,crmgeo:SP1,,"CRS84",accepted,"DECIDED 2026-10-25: D35"

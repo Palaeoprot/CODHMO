@@ -197,6 +197,13 @@ Quantities computed from spectra (PQI, SE, identification score, proteomic clust
 ### D34. Validation recipe — *Accepted 2026-09-26*
 Shapes run against the **data and ontology merged** (`validate(data + ont, inference="rdfs")`), as the tests do. Passing the ontology as `ont_graph` gives false P45 violations and J5 warnings (F10). Say so in the README and the converter docstrings.
 
+### D35. Spatiotemporal data uses CRMgeo and GeoSPARQL — *Accepted 2026-10-25*
+Spatiotemporal properties (findspots, archaeological sites, sample locations, burial chronologies) align with **CRMgeo** (CIDOC CRM Spatiotemporal Extension) and **OGC GeoSPARQL**:
+- **Phenomenal vs Declarative Place:** The physical site or archaeological feature is a `crmgeo:SP2_Phenomenal_Place` (subclass of `crm:E53_Place`). The declared geometric coordinates (WGS84 point or boundary polygon) form a `crmgeo:SP6_Declarative_Place` that approximates the physical place using `crmgeo:Q11_approximates` (inverse: `crmgeo:Q11i_is_approximated_by`).
+- **Coordinate Reference System:** Expressed using GeoSPARQL `geo:asWKT` typed as `geo:wktLiteral` (e.g. `"POINT (lon lat)"^^geo:wktLiteral`), bound to OGC CRS84 via `crmgeo:Q16_has_spatial_coordinate_reference_system <http://www.opengis.net/def/crs/OGC/1.3/CRS84>`.
+- **4D Spatiotemporal Volumes:** A specimen's burial history is modeled as a `crmgeo:SP5_Phenomenal_Spatiotemporal_Volume` (subclass of `crm:E92_Spatiotemporal_Volume`), projecting spatially to the site (`crm:P161_has_spatial_projection`) and temporally to the burial duration (`crm:P160_has_temporal_projection` -> `crm:E52_Time-Span`). This provides the formal semantic anchor for integrating paleoclimate series (such as Beyer2020 HadCM3) and calculating Arrhenius thermal ages.
+- **Micro-spatial Sample Loci:** When a sample is taken from a specific anatomical region or leaf area, `crmsci:O4_sampled_at` points to a `crm:E53_Place` / `crmgeo:SP6_Declarative_Place` expressing specimen-relative coordinates.
+
 ## Open items
 - ~~Replace the synthetic source-record fixture with a real ZooMS row~~: real rows now exist in `data/vinas-caron-2023/` and `data/peters-2025/` (2026-09-26). The fixture stays as a minimal test; for key names see D24.
 - ZoomzPeak changes needed for D24/D33: `run` column added to `ZOOMS_SPECTRA` schema in `odense_tracker.ingest_codhmo` (2026-11-02); native spectrum `id` column, sample list separate from replicates (Z2), instrument from paper/metadata (Z3, implemented in tracker), and record of spectra measured but not deposited (Z4).
